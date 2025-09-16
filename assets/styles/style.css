@@ -1,0 +1,5 @@
+/* small helper so the layout looks nicer in the preview */
+    html,body,#app{height:100%;}
+    body{
+        background:linear-gradient(180deg,#eef2ff, #fff , #ffdae5);
+    }

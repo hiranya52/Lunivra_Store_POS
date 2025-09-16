@@ -4,19 +4,754 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Tailwind + Flowbite — POS System Sidebar + Dashboard</title>
+    <title>Lunivra</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
+    <script src="https://unpkg.com/flowbite@1.7.0/dist/flowbite.bundle.js"></script>
     <link rel="stylesheet" href="./assets/styles/style.css">
 </head>
 
 <body>
+    <div id="app" class="min-h-screen flex items-start gap-6 p-6">
+
+        <!-- Sidebar -->
+        <aside
+            class="w-64 bg-white/90 backdrop-blur-md shadow-lg rounded-2xl border border-gray-100 p-4 sticky top-6 h-[calc(100vh-48px)] overflow-auto">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-16 h-16 bg-gradient-to-tr from-[#ffedf2] to-[#ffb5cb] rounded-xl flex items-center justify-center text-white font-bold">
+                    <img src="./assets/img/lunivraLogo.png" alt="">
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold">LUNIVRA</h4>
+                </div>
+            </div>
+
+            <nav class="space-y-1">
+                <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-gray-50 active:bg-gray-100">
+                    <!-- using inline svg icons (heroicons style) -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-purple-500" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M3 7h18M3 12h18M3 17h18" />
+                    </svg>
+                    <span class="text-sm font-medium">Dashboard</span>
+                </a>
+
+                <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-gray-50">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 20h5V8H2v12h5m10 0V4a2 2 0 00-2-2H9a2 2 0 00-2 2v16" />
+                    </svg>
+                    <span class="text-sm font-medium">Products</span>
+                </a>
+
+                <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-gray-50">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-500" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M16 11V5a4 4 0 10-8 0v6" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 17v.01" />
+                    </svg>
+                    <span class="text-sm font-medium">Orders</span>
+                </a>
+
+                <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-gray-50">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-yellow-500" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span class="text-sm font-medium">Completed</span>
+                </a>
+
+                <hr class="my-4" />
+
+                <div class="text-xs text-gray-400 uppercase font-semibold px-3">Settings</div>
+                <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-gray-50">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-600" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83l-.06.06a2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2h-1.5a2 2 0 01-2-2v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0l-.06-.06a2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.6 15 1.65 1.65 0 004 13.5V13a2 2 0 012-2h.1a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83l.06-.06a2 2 0 012.83 0l.06.06c.37.37.88.57 1.39.57h.2c.5 0 1-.19 1.39-.57l.06-.06a2 2 0 012.83 0l.06.06a2 2 0 010 2.83l-.06.06c-.37.37-.57.88-.57 1.39v.2c0 .5.19 1 .57 1.39l.06.06a1.65 1.65 0 001.82.33z" />
+                    </svg>
+                    <span class="text-sm font-medium">Profile &amp; Account</span>
+                </a>
+            </nav>
+
+            <div class="mt-6 px-3">
+                <button class="w-full rounded-xl border border-purple-200 py-2 text-sm font-semibold">Create
+                    new</button>
+            </div>
+        </aside>
+
+        <!-- Main content -->
+        <div class="flex-1 max-w-[calc(100%-16rem)] flex flex-col gap-6">
+
+            <!-- Navbar -->
+            <header class="bg-white/90 rounded-xl shadow-md p-4 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <h1 class="text-xl font-semibold">Dashboard</h1>
+                </div>
+                <div class="flex items-center gap-3">
+                    <input type="text" placeholder="Search"
+                        class="hidden sm:block rounded-full border border-gray-200 py-2 px-4 text-sm w-64 focus:outline-none focus:ring-2 focus:ring-purple-200" />
+                    <button id="user-menu-button" class="flex items-center gap-2 rounded-full p-1 hover:bg-gray-100">
+                        <img class="w-9 h-9 rounded-full object-cover"
+                            src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=400&auto=format&fit=crop"
+                            alt="user" />
+                        <span class="hidden sm:inline text-sm font-medium">Hiranya</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="flex gap-6">
+                <!--  Add Product Section -->
+                <section class="bg-white rounded-xl shadow p-5 flex-1">
+                    <!-- <h2 class="text-lg font-semibold mb-3">Add Product / Sale</h2> -->
+                    <!-- <form class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <input type="text" placeholder="Product Name"
+                            class="border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-200" />
+                        <input type="number" placeholder="Quantity"
+                            class="border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-200" />
+                        <input type="number" placeholder="Price"
+                            class="border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-200" />
+                        <button type="submit"
+                            class="bg-purple-500 text-white rounded-xl px-4 py-2 hover:bg-purple-600 col-span-full md:col-span-1">Add
+                            Item</button>
+                    </form> -->
+
+                    <!-- Product Div -->
+
+                    <!-- Scrollable Product Div -->
+                    <div class="mt-2 h-[500px] overflow-auto">
+                        <div class="grid grid-cols-3 gap-4">
+
+                              
+                            <!-- Example Product Card -->
+                            <div class="border p-3 rounded-lg w-56 flex flex-col gap-2">
+                                <div class="w-full h-54">
+                                    <img src="./assets/img/women_3.jpg" alt="Product"
+                                        class="w-full h-full object-cover rounded">
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <h1 class="text-md font-semibold">Lora Oversize Shirt</h1>
+                                    <div class="flex items-center gap-3 mt-1">
+                                        <span class="text-sm font-bold text-gray-800">$49.99</span>
+                                        <span class="text-xs text-gray-500">In Stock: 12</span>
+                                        <button
+                                            class="ml-auto bg-blue-600 text-white px-4 py-2 text-xs rounded hover:bg-blue-700">
+                                            Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Example Product Card -->
+                            <div class="border p-3 rounded-lg w-56 flex flex-col gap-2">
+                                <div class="w-full h-54">
+                                    <img src="./assets/img/men_3.jpg" alt="Product"
+                                        class="w-full h-full object-cover rounded">
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <h1 class="text-md font-semibold">Yellow Shirt</h1>
+                                    <div class="flex items-center gap-3 mt-1">
+                                        <span class="text-sm font-bold text-gray-800">$49.99</span>
+                                        <span class="text-xs text-gray-500">In Stock: 12</span>
+                                        <button
+                                            class="ml-auto bg-blue-600 text-white px-4 py-2 text-xs rounded hover:bg-blue-700">
+                                            Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Example Product Card -->
+                            <div class="border p-3 rounded-lg w-56 flex flex-col gap-2">
+                                <div class="w-full h-54">
+                                    <img src="./assets/img/accessories_3.jpg" alt="Product"
+                                        class="w-full h-full object-cover rounded">
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <h1 class="text-md font-semibold">Jetty Platform</h1>
+                                    <div class="flex items-center gap-3 mt-1">
+                                        <span class="text-sm font-bold text-gray-800">$49.99</span>
+                                        <span class="text-xs text-gray-500">In Stock: 12</span>
+                                        <button
+                                            class="ml-auto bg-blue-600 text-white px-4 py-2 text-xs rounded hover:bg-blue-700">
+                                            Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
 
 
-    <h1>LUNIVRA POS SYSTEM</h1>
+                            <!-- Example Product Card -->
+                            <div class="border p-3 rounded-lg w-56 flex flex-col gap-2">
+                                <div class="w-full h-54">
+                                    <img src="./assets/img/women_2.jpg" alt="Product"
+                                        class="w-full h-full object-cover rounded">
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <h1 class="text-md font-semibold">Rihana Floral Shirt</h1>
+                                    <div class="flex items-center gap-3 mt-1">
+                                        <span class="text-sm font-bold text-gray-800">$49.99</span>
+                                        <span class="text-xs text-gray-500">In Stock: 12</span>
+                                        <button
+                                            class="ml-auto bg-blue-600 text-white px-4 py-2 text-xs rounded hover:bg-blue-700">
+                                            Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Example Product Card -->
+                            <div class="border p-3 rounded-lg w-56 flex flex-col gap-2">
+                                <div class="w-full h-54">
+                                    <img src="./assets/img/men_2.jpg" alt="Product"
+                                        class="w-full h-full object-cover rounded">
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <h1 class="text-md font-semibold">msiwun</h1>
+                                    <div class="flex items-center gap-3 mt-1">
+                                        <span class="text-sm font-bold text-gray-800">$49.99</span>
+                                        <span class="text-xs text-gray-500">In Stock: 12</span>
+                                        <button
+                                            class="ml-auto bg-blue-600 text-white px-4 py-2 text-xs rounded hover:bg-blue-700">
+                                            Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Example Product Card -->
+                            <div class="border p-3 rounded-lg w-56 flex flex-col gap-2">
+                                <div class="w-full h-54">
+                                    <img src="./assets/img/accessories_2.jpg" alt="Product"
+                                        class="w-full h-full object-cover rounded">
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <h1 class="text-md font-semibold">The Harbor Chunk</h1>
+                                    <div class="flex items-center gap-3 mt-1">
+                                        <span class="text-sm font-bold text-gray-800">$49.99</span>
+                                        <span class="text-xs text-gray-500">In Stock: 12</span>
+                                        <button
+                                            class="ml-auto bg-blue-600 text-white px-4 py-2 text-xs rounded hover:bg-blue-700">
+                                            Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <!-- Example Product Card -->
+                            <div class="border p-3 rounded-lg w-56 flex flex-col gap-2">
+                                <div class="w-full h-54">
+                                    <img src="./assets/img/women_1.jpg" alt="Product"
+                                        class="w-full h-full object-cover rounded">
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <h1 class="text-md font-semibold">Button Belle Top</h1>
+                                    <div class="flex items-center gap-3 mt-1">
+                                        <span class="text-sm font-bold text-gray-800">$49.99</span>
+                                        <span class="text-xs text-gray-500">In Stock: 12</span>
+                                        <button
+                                            class="ml-auto bg-blue-600 text-white px-4 py-2 text-xs rounded hover:bg-blue-700">
+                                            Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Example Product Card -->
+                            <div class="border p-3 rounded-lg w-56 flex flex-col gap-2">
+                                <div class="w-full h-54">
+                                    <img src="./assets/img/men_1.jpg" alt="Product"
+                                        class="w-full h-full object-cover rounded">
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <h1 class="text-md font-semibold">msiwun</h1>
+                                    <div class="flex items-center gap-3 mt-1">
+                                        <span class="text-sm font-bold text-gray-800">$49.99</span>
+                                        <span class="text-xs text-gray-500">In Stock: 12</span>
+                                        <button
+                                            class="ml-auto bg-blue-600 text-white px-4 py-2 text-xs rounded hover:bg-blue-700">
+                                            Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Example Product Card -->
+                            <div class="border p-3 rounded-lg w-56 flex flex-col gap-2">
+                                <div class="w-full h-54">
+                                    <img src="./assets/img/accessories_1.jpg" alt="Product"
+                                        class="w-full h-full object-cover rounded">
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <h1 class="text-md font-semibold">Scylla Classic Mesh Cap</h1>
+                                    <div class="flex items-center gap-3 mt-1">
+                                        <span class="text-sm font-bold text-gray-800">$49.99</span>
+                                        <span class="text-xs text-gray-500">In Stock: 12</span>
+                                        <button
+                                            class="ml-auto bg-blue-600 text-white px-4 py-2 text-xs rounded hover:bg-blue-700">
+                                            Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                    
+
+                            <!-- Example Product Card -->
+                            <div class="border p-3 rounded-lg w-56 flex flex-col gap-2">
+                                <div class="w-full h-54">
+                                    <img src="./assets/img/women_4.jpg" alt="Product"
+                                        class="w-full h-full object-cover rounded">
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <h1 class="text-md font-semibold">Knot & Go Cutlon Top</h1>
+                                    <div class="flex items-center gap-3 mt-1">
+                                        <span class="text-sm font-bold text-gray-800">$49.99</span>
+                                        <span class="text-xs text-gray-500">In Stock: 12</span>
+                                        <button
+                                            class="ml-auto bg-blue-600 text-white px-4 py-2 text-xs rounded hover:bg-blue-700">
+                                            Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Example Product Card -->
+                            <div class="border p-3 rounded-lg w-56 flex flex-col gap-2">
+                                <div class="w-full h-54">
+                                    <img src="./assets/img/men_4.jpg" alt="Product"
+                                        class="w-full h-full object-cover rounded">
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <h1 class="text-md font-semibold">msiwun</h1>
+                                    <div class="flex items-center gap-3 mt-1">
+                                        <span class="text-sm font-bold text-gray-800">$49.99</span>
+                                        <span class="text-xs text-gray-500">In Stock: 12</span>
+                                        <button
+                                            class="ml-auto bg-blue-600 text-white px-4 py-2 text-xs rounded hover:bg-blue-700">
+                                            Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Example Product Card -->
+                            <div class="border p-3 rounded-lg w-56 flex flex-col gap-2">
+                                <div class="w-full h-54">
+                                    <img src="./assets/img/accessories_4.jpg" alt="Product"
+                                        class="w-full h-full object-cover rounded">
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <h1 class="text-md font-semibold">Quarterdeck Platform</h1>
+                                    <div class="flex items-center gap-3 mt-1">
+                                        <span class="text-sm font-bold text-gray-800">$49.99</span>
+                                        <span class="text-xs text-gray-500">In Stock: 12</span>
+                                        <button
+                                            class="ml-auto bg-blue-600 text-white px-4 py-2 text-xs rounded hover:bg-blue-700">
+                                            Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <!-- Example Product Card -->
+                            <div class="border p-3 rounded-lg w-56 flex flex-col gap-2">
+                                <div class="w-full h-54">
+                                    <img src="./assets/img/women_5.jpg" alt="Product"
+                                        class="w-full h-full object-cover rounded">
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <h1 class="text-md font-semibold">Signature Stripe Shirt Top</h1>
+                                    <div class="flex items-center gap-3 mt-1">
+                                        <span class="text-sm font-bold text-gray-800">$49.99</span>
+                                        <span class="text-xs text-gray-500">In Stock: 12</span>
+                                        <button
+                                            class="ml-auto bg-blue-600 text-white px-4 py-2 text-xs rounded hover:bg-blue-700">
+                                            Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Example Product Card -->
+                            <div class="border p-3 rounded-lg w-56 flex flex-col gap-2">
+                                <div class="w-full h-54">
+                                    <img src="./assets/img/men_5.jpg" alt="Product"
+                                        class="w-full h-full object-cover rounded">
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <h1 class="text-md font-semibold">msiwun</h1>
+                                    <div class="flex items-center gap-3 mt-1">
+                                        <span class="text-sm font-bold text-gray-800">$49.99</span>
+                                        <span class="text-xs text-gray-500">In Stock: 12</span>
+                                        <button
+                                            class="ml-auto bg-blue-600 text-white px-4 py-2 text-xs rounded hover:bg-blue-700">
+                                            Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Example Product Card -->
+                            <div class="border p-3 rounded-lg w-56 flex flex-col gap-2">
+                                <div class="w-full h-54">
+                                    <img src="./assets/img/accessories_5.jpg" alt="Product"
+                                        class="w-full h-full object-cover rounded">
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <h1 class="text-md font-semibold">The Pier Sling - White</h1>
+                                    <div class="flex items-center gap-3 mt-1">
+                                        <span class="text-sm font-bold text-gray-800">$49.99</span>
+                                        <span class="text-xs text-gray-500">In Stock: 12</span>
+                                        <button
+                                            class="ml-auto bg-blue-600 text-white px-4 py-2 text-xs rounded hover:bg-blue-700">
+                                            Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <!-- Example Product Card -->
+                            <div class="border p-3 rounded-lg w-56 flex flex-col gap-2">
+                                <div class="w-full h-54">
+                                    <img src="./assets/img/women_6.jpg" alt="Product"
+                                        class="w-full h-full object-cover rounded">
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <h1 class="text-md font-semibold">Flair & Flow Short Dress</h1>
+                                    <div class="flex items-center gap-3 mt-1">
+                                        <span class="text-sm font-bold text-gray-800">$49.99</span>
+                                        <span class="text-xs text-gray-500">In Stock: 12</span>
+                                        <button
+                                            class="ml-auto bg-blue-600 text-white px-4 py-2 text-xs rounded hover:bg-blue-700">
+                                            Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Example Product Card -->
+                            <div class="border p-3 rounded-lg w-56 flex flex-col gap-2">
+                                <div class="w-full h-54">
+                                    <img src="./assets/img/men_6.jpg" alt="Product"
+                                        class="w-full h-full object-cover rounded">
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <h1 class="text-md font-semibold">msiwun</h1>
+                                    <div class="flex items-center gap-3 mt-1">
+                                        <span class="text-sm font-bold text-gray-800">$49.99</span>
+                                        <span class="text-xs text-gray-500">In Stock: 12</span>
+                                        <button
+                                            class="ml-auto bg-blue-600 text-white px-4 py-2 text-xs rounded hover:bg-blue-700">
+                                            Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Example Product Card -->
+                            <div class="border p-3 rounded-lg w-56 flex flex-col gap-2">
+                                <div class="w-full h-54">
+                                    <img src="./assets/img/accessories_6.jpg" alt="Product"
+                                        class="w-full h-full object-cover rounded">
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <h1 class="text-md font-semibold">The Pier Sling - Black</h1>
+                                    <div class="flex items-center gap-3 mt-1">
+                                        <span class="text-sm font-bold text-gray-800">$49.99</span>
+                                        <span class="text-xs text-gray-500">In Stock: 12</span>
+                                        <button
+                                            class="ml-auto bg-blue-600 text-white px-4 py-2 text-xs rounded hover:bg-blue-700">
+                                            Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <!-- Example Product Card -->
+                            <div class="border p-3 rounded-lg w-56 flex flex-col gap-2">
+                                <div class="w-full h-54">
+                                    <img src="./assets/img/women_7.jpg" alt="Product"
+                                        class="w-full h-full object-cover rounded">
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <h1 class="text-md font-semibold">Slayday Short Dress</h1>
+                                    <div class="flex items-center gap-3 mt-1">
+                                        <span class="text-sm font-bold text-gray-800">$49.99</span>
+                                        <span class="text-xs text-gray-500">In Stock: 12</span>
+                                        <button
+                                            class="ml-auto bg-blue-600 text-white px-4 py-2 text-xs rounded hover:bg-blue-700">
+                                            Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Example Product Card -->
+                            <div class="border p-3 rounded-lg w-56 flex flex-col gap-2">
+                                <div class="w-full h-54">
+                                    <img src="./assets/img/men_7.jpg" alt="Product"
+                                        class="w-full h-full object-cover rounded">
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <h1 class="text-md font-semibold">msiwun</h1>
+                                    <div class="flex items-center gap-3 mt-1">
+                                        <span class="text-sm font-bold text-gray-800">$49.99</span>
+                                        <span class="text-xs text-gray-500">In Stock: 12</span>
+                                        <button
+                                            class="ml-auto bg-blue-600 text-white px-4 py-2 text-xs rounded hover:bg-blue-700">
+                                            Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Example Product Card -->
+                            <div class="border p-3 rounded-lg w-56 flex flex-col gap-2">
+                                <div class="w-full h-54">
+                                    <img src="./assets/img/accessories_7.jpg" alt="Product"
+                                        class="w-full h-full object-cover rounded">
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <h1 class="text-md font-semibold">Berth Quarter -Cream</h1>
+                                    <div class="flex items-center gap-3 mt-1">
+                                        <span class="text-sm font-bold text-gray-800">$49.99</span>
+                                        <span class="text-xs text-gray-500">In Stock: 12</span>
+                                        <button
+                                            class="ml-auto bg-blue-600 text-white px-3 py-1 text-xs rounded hover:bg-blue-700">
+                                            Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <!-- Example Product Card -->
+                            <div class="border p-3 rounded-lg w-56 flex flex-col gap-2">
+                                <div class="w-full h-54">
+                                    <img src="./assets/img/women_8.jpg" alt="Product"
+                                        class="w-full h-full object-cover rounded">
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <h1 class="text-md font-semibold">Alexa Puff Sleeve Dress</h1>
+                                    <div class="flex items-center gap-3 mt-1">
+                                        <span class="text-sm font-bold text-gray-800">$49.99</span>
+                                        <span class="text-xs text-gray-500">In Stock: 12</span>
+                                        <button
+                                            class="ml-auto bg-blue-600 text-white px-4 py-2 text-xs rounded hover:bg-blue-700">
+                                            Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Example Product Card -->
+                            <div class="border p-3 rounded-lg w-56 flex flex-col gap-2">
+                                <div class="w-full h-54">
+                                    <img src="./assets/img/men_8.jpg" alt="Product"
+                                        class="w-full h-full object-cover rounded">
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <h1 class="text-md font-semibold">msiwun</h1>
+                                    <div class="flex items-center gap-3 mt-1">
+                                        <span class="text-sm font-bold text-gray-800">$49.99</span>
+                                        <span class="text-xs text-gray-500">In Stock: 12</span>
+                                        <button
+                                            class="ml-auto bg-blue-600 text-white px-4 py-2 text-xs rounded hover:bg-blue-700">
+                                            Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Example Product Card -->
+                            <div class="border p-3 rounded-lg w-56 flex flex-col gap-2">
+                                <div class="w-full h-54">
+                                    <img src="./assets/img/accessories_8.jpg" alt="Product"
+                                        class="w-full h-full object-cover rounded">
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <h1 class="text-md font-semibold">Berth Quarter - Beige</h1>
+                                    <div class="flex items-center gap-3 mt-1">
+                                        <span class="text-sm font-bold text-gray-800">$49.99</span>
+                                        <span class="text-xs text-gray-500">In Stock: 12</span>
+                                        <button
+                                            class="ml-auto bg-blue-600 text-white px-4 py-2 text-xs rounded hover:bg-blue-700">
+                                            Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Example Product Card -->
+                            <div class="border p-3 rounded-lg w-56 flex flex-col gap-2">
+                                <div class="w-full h-54">
+                                    <img src="./assets/img/women_9.jpg" alt="Product"
+                                        class="w-full h-full object-cover rounded">
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <h1 class="text-md font-semibold">Slit & Sway Strapless Max</h1>
+                                    <div class="flex items-center gap-3 mt-1">
+                                        <span class="text-sm font-bold text-gray-800">$49.99</span>
+                                        <span class="text-xs text-gray-500">In Stock: 12</span>
+                                        <button
+                                            class="ml-auto bg-blue-600 text-white px-4 py-2 text-xs rounded hover:bg-blue-700">
+                                            Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Example Product Card -->
+                            <div class="border p-3 rounded-lg w-56 flex flex-col gap-2">
+                                <div class="w-full h-54">
+                                    <img src="./assets/img/men_9.jpg" alt="Product"
+                                        class="w-full h-full object-cover rounded">
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <h1 class="text-md font-semibold">msiwun</h1>
+                                    <div class="flex items-center gap-3 mt-1">
+                                        <span class="text-sm font-bold text-gray-800">$49.99</span>
+                                        <span class="text-xs text-gray-500">In Stock: 12</span>
+                                        <button
+                                            class="ml-auto bg-blue-600 text-white px-4 py-2 text-xs rounded hover:bg-blue-700">
+                                            Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Example Product Card -->
+                            <div class="border p-3 rounded-lg w-56 flex flex-col gap-2">
+                                <div class="w-full h-54">
+                                    <img src="./assets/img/accessories_9.jpg" alt="Product"
+                                        class="w-full h-full object-cover rounded">
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <h1 class="text-md font-semibold">Spillway Crochet</h1>
+                                    <div class="flex items-center gap-3 mt-1">
+                                        <span class="text-sm font-bold text-gray-800">$49.99</span>
+                                        <span class="text-xs text-gray-500">In Stock: 12</span>
+                                        <button
+                                            class="ml-auto bg-blue-600 text-white px-4 py-2 text-xs rounded hover:bg-blue-700">
+                                            Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Example Product Card -->
+                            <div class="border p-3 rounded-lg w-56 flex flex-col gap-2">
+                                <div class="w-full h-54">
+                                    <img src="./assets/img/women_10.jpg" alt="Product"
+                                        class="w-full h-full object-cover rounded">
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <h1 class="text-md font-semibold">Maya Floral Short Dress</h1>
+                                    <div class="flex items-center gap-3 mt-1">
+                                        <span class="text-sm font-bold text-gray-800">$49.99</span>
+                                        <span class="text-xs text-gray-500">In Stock: 12</span>
+                                        <button
+                                            class="ml-auto bg-blue-600 text-white px-4 py-2 text-xs rounded hover:bg-blue-700">
+                                            Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Example Product Card -->
+                            <div class="border p-3 rounded-lg w-56 flex flex-col gap-2">
+                                <div class="w-full h-54">
+                                    <img src="./assets/img/men_10.jpg" alt="Product"
+                                        class="w-full h-full object-cover rounded">
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <h1 class="text-md font-semibold">msiwun</h1>
+                                    <div class="flex items-center gap-3 mt-1">
+                                        <span class="text-sm font-bold text-gray-800">$49.99</span>
+                                        <span class="text-xs text-gray-500">In Stock: 12</span>
+                                        <button
+                                            class="ml-auto bg-blue-600 text-white px-4 py-2 text-xs rounded hover:bg-blue-700">
+                                            Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Example Product Card -->
+                            <div class="border p-3 rounded-lg w-56 flex flex-col gap-2">
+                                <div class="w-full h-54">
+                                    <img src="./assets/img/accessories_10.jpg" alt="Product"
+                                        class="w-full h-full object-cover rounded">
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <h1 class="text-md font-semibold">Life is Beautiful</h1>
+                                    <div class="flex items-center gap-3 mt-1">
+                                        <span class="text-sm font-bold text-gray-800">$49.99</span>
+                                        <span class="text-xs text-gray-500">In Stock: 12</span>
+                                        <button
+                                            class="ml-auto bg-blue-600 text-white px-4 py-2 text-xs rounded hover:bg-blue-700">
+                                            Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
 
 
 
-    <script src="../path/to/flowbite/dist/flowbite.min.js"></script>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- Right Cart / POS Section -->
+                <aside class="bg-white rounded-xl shadow p-5 w-96 flex flex-col gap-4">
+                    <h2 class="text-lg font-semibold">Cart Summary</h2>
+
+                    <!-- Items placeholder -->
+                    <div class="divide-y max-h-64 overflow-auto">
+                        <div class="flex justify-between py-2">
+                            <span>Ivory Chain Bag x 1</span>
+                            <span>$79.99</span>
+                        </div>
+                        <div class="flex justify-between py-2">
+                            <span>White Sneaker x 2</span>
+                            <span>$258.00</span>
+                        </div>
+                    </div>
+
+                    <!-- Promotion Code -->
+                    <input type="text" placeholder="Promotion Code"
+                        class="border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-200" />
+
+                    <!-- Totals -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between font-medium"><span>Subtotal</span><span>$337.99</span></div>
+                        <div class="flex justify-between font-medium"><span>Tax (8%)</span><span>$27.04</span></div>
+                        <div class="flex justify-between text-lg font-bold"><span>Total</span><span>$365.03</span></div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="grid grid-cols-2 gap-2 mt-3">
+                        <button
+                            class="bg-indigo-600 text-white rounded-xl px-4 py-2 hover:bg-indigo-700 col-span-1">Checkout</button>
+                        <button class="border rounded-xl px-4 py-2 hover:bg-gray-50 col-span-1">Clear Cart</button>
+                        <button class="bg-green-600 text-white rounded-xl px-4 py-2 hover:bg-green-700 col-span-2">Save
+                            Sale</button>
+                        <button class="border rounded-xl px-4 py-2 hover:bg-gray-50 col-span-2">View Receipts</button>
+                    </div>
+                </aside>
+            </div>
+
+        </div>
+
+    </div>
 </body>
+
 </html>
